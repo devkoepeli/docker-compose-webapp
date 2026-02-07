@@ -1,0 +1,32 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "${API_PORT}:3000"
+    environment:
+      - API_PORT=${API_PORT}
+      - MONGO_URL=${MONGO_URL}
+      - FRONTEND_URL=${FRONTEND_URL}
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    # Was implizit passiert: kein Dockerfile nötig weil ein fertiges Image von: Docker Hub, 
+    # MongoDB-Server wird gezogen
+    # Standard: MongoDB hört auf 27017, Kein Port nach aussen -> bewusst
+    volumes:
+      - mongo-data:/data/db
+
+  frontend:
+    build: 
+      context: ./frontend
+      args: 
+        - VITE_API_URL=${API_URL}
+    ports: 
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:

@@ -1,0 +1,16 @@
+# Root .gitignore = Sicherheitsgurt
+# Subfolder .gitignore = Feintuning
+
+# Environment variables (never commit)
+# In Production ist die konfiguration nicht im repo
+# ** ueberall und fuer alle Unterordner, egal wie tief
+**/.env
+**/.env.*
+!.env.example
+
+**/node_modules
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
